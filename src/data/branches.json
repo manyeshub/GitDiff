@@ -1,0 +1,74 @@
+[
+  {
+    "id": "branch-main",
+    "name": "main",
+    "sha": "a3f8c2d1e9b7f4c6a1d3e8b2f9c7a4d1",
+    "isDefault": true,
+    "isProtected": true,
+    "aheadBy": 0,
+    "behindBy": 0,
+    "lastCommitMessage": "feat: add Monaco diff editor with syntax highlighting",
+    "lastCommitDate": "2025-06-20T14:22:00Z",
+    "lastCommitAuthor": "Shubham Mane"
+  },
+  {
+    "id": "branch-develop",
+    "name": "develop",
+    "sha": "b7e4a9c2d8f1e3a6c9b4d7f2e8a1c3d6",
+    "isDefault": false,
+    "isProtected": true,
+    "aheadBy": 12,
+    "behindBy": 3,
+    "lastCommitMessage": "feat: implement global search with fuzzy matching",
+    "lastCommitDate": "2025-06-19T11:45:00Z",
+    "lastCommitAuthor": "Rahul Sharma"
+  },
+  {
+    "id": "branch-feature-login",
+    "name": "feature/auth-login",
+    "sha": "c1d4e7f2a8b3c9d6e1f4a7b2c8d3e9f6",
+    "isDefault": false,
+    "isProtected": false,
+    "aheadBy": 7,
+    "behindBy": 15,
+    "lastCommitMessage": "feat: implement JWT authentication flow",
+    "lastCommitDate": "2025-06-18T09:30:00Z",
+    "lastCommitAuthor": "Priya Patel"
+  },
+  {
+    "id": "branch-feature-payment",
+    "name": "feature/payment-gateway",
+    "sha": "d9e2f5a8b1c4d7e3f6a9b2c5d8e1f4a7",
+    "isDefault": false,
+    "isProtected": false,
+    "aheadBy": 5,
+    "behindBy": 22,
+    "lastCommitMessage": "feat: integrate Stripe payment gateway",
+    "lastCommitDate": "2025-06-17T16:15:00Z",
+    "lastCommitAuthor": "Aman Gupta"
+  },
+  {
+    "id": "branch-release-v1",
+    "name": "release/v1.0",
+    "sha": "e8f1a4b7c2d5e9f2a5b8c1d4e7f3a6b9",
+    "isDefault": false,
+    "isProtected": true,
+    "aheadBy": 0,
+    "behindBy": 47,
+    "lastCommitMessage": "chore: bump version to 1.0.0",
+    "lastCommitDate": "2025-05-30T10:00:00Z",
+    "lastCommitAuthor": "Shubham Mane"
+  },
+  {
+    "id": "branch-hotfix",
+    "name": "hotfix/critical-security",
+    "sha": "f3a6b9c2d5e8f1a4b7c3d6e9f2a5b8c1",
+    "isDefault": false,
+    "isProtected": false,
+    "aheadBy": 2,
+    "behindBy": 1,
+    "lastCommitMessage": "fix: patch XSS vulnerability in search input",
+    "lastCommitDate": "2025-06-21T08:20:00Z",
+    "lastCommitAuthor": "Neha Singh"
+  }
+]

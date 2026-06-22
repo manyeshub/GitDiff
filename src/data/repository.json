@@ -1,0 +1,21 @@
+{
+  "id": "repo-gitdiff-001",
+  "name": "gitdiff-platform",
+  "fullName": "shubhammane/gitdiff-platform",
+  "description": "A GitHub-inspired repository explorer and code comparison platform built with React, TypeScript and Monaco Editor.",
+  "url": "https://github.com/shubhammane/gitdiff-platform",
+  "cloneUrl": "https://github.com/shubhammane/gitdiff-platform.git",
+  "defaultBranch": "main",
+  "isPrivate": false,
+  "language": "TypeScript",
+  "stars": 1847,
+  "forks": 342,
+  "watchers": 98,
+  "openIssues": 14,
+  "size": 48920,
+  "createdAt": "2024-01-15T10:30:00Z",
+  "updatedAt": "2025-06-20T14:22:00Z",
+  "pushedAt": "2025-06-20T14:22:00Z",
+  "topics": ["react", "typescript", "git", "code-review", "monaco-editor", "vite"],
+  "license": "MIT"
+}

@@ -1,0 +1,298 @@
+{
+  "tree": [
+    {
+      "id": "src",
+      "name": "src",
+      "path": "src",
+      "type": "directory",
+      "children": [
+        {
+          "id": "src/assets",
+          "name": "assets",
+          "path": "src/assets",
+          "type": "directory",
+          "children": [
+            { "id": "src/assets/logo.svg", "name": "logo.svg", "path": "src/assets/logo.svg", "type": "file", "extension": "svg", "size": 1240, "language": "xml", "lastCommitMessage": "feat: add app logo", "lastCommitSha": "a3f8c2d" },
+            { "id": "src/assets/hero.png", "name": "hero.png", "path": "src/assets/hero.png", "type": "file", "extension": "png", "size": 48200, "language": "image", "lastCommitMessage": "style: update hero image", "lastCommitSha": "b7e4a9c" }
+          ]
+        },
+        {
+          "id": "src/components",
+          "name": "components",
+          "path": "src/components",
+          "type": "directory",
+          "children": [
+            {
+              "id": "src/components/common",
+              "name": "common",
+              "path": "src/components/common",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/common/Button.tsx", "name": "Button.tsx", "path": "src/components/common/Button.tsx", "type": "file", "extension": "tsx", "size": 3240, "language": "typescript", "lastCommitMessage": "refactor: extract reusable Button", "lastCommitSha": "f3a6b9c", "content": "import React from 'react';\nimport { motion } from 'framer-motion';\nimport { Loader2 } from 'lucide-react';\n\ninterface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';\n  size?: 'sm' | 'md' | 'lg';\n  isLoading?: boolean;\n  leftIcon?: React.ReactNode;\n  rightIcon?: React.ReactNode;\n}\n\nexport const Button: React.FC<ButtonProps> = ({\n  children,\n  variant = 'primary',\n  size = 'md',\n  isLoading = false,\n  leftIcon,\n  rightIcon,\n  className = '',\n  disabled,\n  ...props\n}) => {\n  const baseStyles = 'inline-flex items-center gap-2 font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900';\n  \n  const variants = {\n    primary: 'bg-blue-500 hover:bg-blue-400 text-white focus:ring-blue-500 shadow-lg shadow-blue-500/20',\n    secondary: 'bg-gray-700 hover:bg-gray-600 text-gray-100 border border-gray-600 focus:ring-gray-500',\n    ghost: 'bg-transparent hover:bg-gray-800 text-gray-300 hover:text-white focus:ring-gray-500',\n    danger: 'bg-red-600 hover:bg-red-500 text-white focus:ring-red-500 shadow-lg shadow-red-500/20',\n  };\n  \n  const sizes = {\n    sm: 'px-3 py-1.5 text-xs',\n    md: 'px-4 py-2 text-sm',\n    lg: 'px-6 py-3 text-base',\n  };\n\n  return (\n    <motion.button\n      whileTap={{ scale: 0.97 }}\n      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${disabled || isLoading ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}\n      disabled={disabled || isLoading}\n      {...props}\n    >\n      {isLoading ? <Loader2 className=\"animate-spin\" size={14} /> : leftIcon}\n      {children}\n      {!isLoading && rightIcon}\n    </motion.button>\n  );\n};" },
+                { "id": "src/components/common/Badge.tsx", "name": "Badge.tsx", "path": "src/components/common/Badge.tsx", "type": "file", "extension": "tsx", "size": 1820, "language": "typescript", "lastCommitMessage": "style: update badge colors", "lastCommitSha": "d5f8b2c" },
+                { "id": "src/components/common/Icon.tsx", "name": "Icon.tsx", "path": "src/components/common/Icon.tsx", "type": "file", "extension": "tsx", "size": 2140, "language": "typescript", "lastCommitMessage": "refactor: extract Icon component", "lastCommitSha": "f3a6b9c" },
+                { "id": "src/components/common/FileIcon.tsx", "name": "FileIcon.tsx", "path": "src/components/common/FileIcon.tsx", "type": "file", "extension": "tsx", "size": 4280, "language": "typescript", "lastCommitMessage": "feat: add file type icons", "lastCommitSha": "b6d9e3f" },
+                { "id": "src/components/common/KeyboardShortcuts.tsx", "name": "KeyboardShortcuts.tsx", "path": "src/components/common/KeyboardShortcuts.tsx", "type": "file", "extension": "tsx", "size": 2890, "language": "typescript", "lastCommitMessage": "feat: add keyboard shortcuts", "lastCommitSha": "d1e4f7a" },
+                { "id": "src/components/common/Modal.tsx", "name": "Modal.tsx", "path": "src/components/common/Modal.tsx", "type": "file", "extension": "tsx", "size": 2340, "language": "typescript", "lastCommitMessage": "feat: add modal component", "lastCommitSha": "e5f8a2b" },
+                { "id": "src/components/common/Tooltip.tsx", "name": "Tooltip.tsx", "path": "src/components/common/Tooltip.tsx", "type": "file", "extension": "tsx", "size": 1890, "language": "typescript", "lastCommitMessage": "feat: add tooltip component", "lastCommitSha": "e5f8a2b" },
+                { "id": "src/components/common/Spinner.tsx", "name": "Spinner.tsx", "path": "src/components/common/Spinner.tsx", "type": "file", "extension": "tsx", "size": 980, "language": "typescript", "lastCommitMessage": "feat: add spinner component", "lastCommitSha": "f3a6b9c" }
+              ]
+            },
+            {
+              "id": "src/components/dashboard",
+              "name": "dashboard",
+              "path": "src/components/dashboard",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/dashboard/StatsCard.tsx", "name": "StatsCard.tsx", "path": "src/components/dashboard/StatsCard.tsx", "type": "file", "extension": "tsx", "size": 3120, "language": "typescript", "lastCommitMessage": "feat: add animated dashboard", "lastCommitSha": "a7b1c4d" },
+                { "id": "src/components/dashboard/ContributionGraph.tsx", "name": "ContributionGraph.tsx", "path": "src/components/dashboard/ContributionGraph.tsx", "type": "file", "extension": "tsx", "size": 4890, "language": "typescript", "lastCommitMessage": "feat: add contribution graph", "lastCommitSha": "a7b1c4d" },
+                { "id": "src/components/dashboard/ActivityFeed.tsx", "name": "ActivityFeed.tsx", "path": "src/components/dashboard/ActivityFeed.tsx", "type": "file", "extension": "tsx", "size": 3240, "language": "typescript", "lastCommitMessage": "feat: add activity feed", "lastCommitSha": "a7b1c4d" },
+                { "id": "src/components/dashboard/LanguageChart.tsx", "name": "LanguageChart.tsx", "path": "src/components/dashboard/LanguageChart.tsx", "type": "file", "extension": "tsx", "size": 2780, "language": "typescript", "lastCommitMessage": "feat: add language chart", "lastCommitSha": "a7b1c4d" }
+              ]
+            },
+            {
+              "id": "src/components/folderTree",
+              "name": "folderTree",
+              "path": "src/components/folderTree",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/folderTree/FileTree.tsx", "name": "FileTree.tsx", "path": "src/components/folderTree/FileTree.tsx", "type": "file", "extension": "tsx", "size": 5670, "language": "typescript", "lastCommitMessage": "feat: folder tree with lazy loading", "lastCommitSha": "a1c4e7b" },
+                { "id": "src/components/folderTree/TreeNode.tsx", "name": "TreeNode.tsx", "path": "src/components/folderTree/TreeNode.tsx", "type": "file", "extension": "tsx", "size": 3890, "language": "typescript", "lastCommitMessage": "feat: folder tree with lazy loading", "lastCommitSha": "a1c4e7b" },
+                { "id": "src/components/folderTree/VirtualTree.tsx", "name": "VirtualTree.tsx", "path": "src/components/folderTree/VirtualTree.tsx", "type": "file", "extension": "tsx", "size": 4120, "language": "typescript", "lastCommitMessage": "perf: virtual scrolling", "lastCommitSha": "a1b4c7d" },
+                { "id": "src/components/folderTree/TreeSearch.tsx", "name": "TreeSearch.tsx", "path": "src/components/folderTree/TreeSearch.tsx", "type": "file", "extension": "tsx", "size": 2340, "language": "typescript", "lastCommitMessage": "feat: file search in tree", "lastCommitSha": "a1c4e7b" }
+              ]
+            },
+            {
+              "id": "src/components/branchSwitcher",
+              "name": "branchSwitcher",
+              "path": "src/components/branchSwitcher",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/branchSwitcher/BranchSwitcher.tsx", "name": "BranchSwitcher.tsx", "path": "src/components/branchSwitcher/BranchSwitcher.tsx", "type": "file", "extension": "tsx", "size": 4230, "language": "typescript", "lastCommitMessage": "feat: add branch switcher", "lastCommitSha": "c3d6e9f" },
+                { "id": "src/components/branchSwitcher/BranchList.tsx", "name": "BranchList.tsx", "path": "src/components/branchSwitcher/BranchList.tsx", "type": "file", "extension": "tsx", "size": 2890, "language": "typescript", "lastCommitMessage": "feat: add branch list", "lastCommitSha": "c3d6e9f" }
+              ]
+            },
+            {
+              "id": "src/components/timeline",
+              "name": "timeline",
+              "path": "src/components/timeline",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/timeline/CommitTimeline.tsx", "name": "CommitTimeline.tsx", "path": "src/components/timeline/CommitTimeline.tsx", "type": "file", "extension": "tsx", "size": 5890, "language": "typescript", "lastCommitMessage": "feat: add commit timeline", "lastCommitSha": "a7b1c4d" },
+                { "id": "src/components/timeline/CommitCard.tsx", "name": "CommitCard.tsx", "path": "src/components/timeline/CommitCard.tsx", "type": "file", "extension": "tsx", "size": 3450, "language": "typescript", "lastCommitMessage": "style: add framer animations", "lastCommitSha": "b2d5f8a" },
+                { "id": "src/components/timeline/AuthorFinder.tsx", "name": "AuthorFinder.tsx", "path": "src/components/timeline/AuthorFinder.tsx", "type": "file", "extension": "tsx", "size": 4120, "language": "typescript", "lastCommitMessage": "feat: add author finder", "lastCommitSha": "e2f5a8b" },
+                { "id": "src/components/timeline/TagBadge.tsx", "name": "TagBadge.tsx", "path": "src/components/timeline/TagBadge.tsx", "type": "file", "extension": "tsx", "size": 1890, "language": "typescript", "lastCommitMessage": "feat: add tag badges", "lastCommitSha": "f1b4c7d" }
+              ]
+            },
+            {
+              "id": "src/components/codeViewer",
+              "name": "codeViewer",
+              "path": "src/components/codeViewer",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/codeViewer/CodeViewer.tsx", "name": "CodeViewer.tsx", "path": "src/components/codeViewer/CodeViewer.tsx", "type": "file", "extension": "tsx", "size": 5670, "language": "typescript", "lastCommitMessage": "fix: memory leak in Monaco", "lastCommitSha": "b5c8d2e" },
+                { "id": "src/components/codeViewer/EditorOptions.ts", "name": "EditorOptions.ts", "path": "src/components/codeViewer/EditorOptions.ts", "type": "file", "extension": "ts", "size": 2340, "language": "typescript", "lastCommitMessage": "feat: minimap and smooth scrolling", "lastCommitSha": "d4f7a1b" },
+                { "id": "src/components/codeViewer/SyntaxThemes.ts", "name": "SyntaxThemes.ts", "path": "src/components/codeViewer/SyntaxThemes.ts", "type": "file", "extension": "ts", "size": 8970, "language": "typescript", "lastCommitMessage": "feat: syntax highlighting themes", "lastCommitSha": "a4b7c1d" },
+                { "id": "src/components/codeViewer/BlameAnnotations.tsx", "name": "BlameAnnotations.tsx", "path": "src/components/codeViewer/BlameAnnotations.tsx", "type": "file", "extension": "tsx", "size": 4560, "language": "typescript", "lastCommitMessage": "feat: line-level blame", "lastCommitSha": "a2c5e8f" }
+              ]
+            },
+            {
+              "id": "src/components/diffViewer",
+              "name": "diffViewer",
+              "path": "src/components/diffViewer",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/diffViewer/DiffViewer.tsx", "name": "DiffViewer.tsx", "path": "src/components/diffViewer/DiffViewer.tsx", "type": "file", "extension": "tsx", "size": 6780, "language": "typescript", "lastCommitMessage": "feat: Monaco diff editor", "lastCommitSha": "a3f8c2d" },
+                { "id": "src/components/diffViewer/DiffControls.tsx", "name": "DiffControls.tsx", "path": "src/components/diffViewer/DiffControls.tsx", "type": "file", "extension": "tsx", "size": 3120, "language": "typescript", "lastCommitMessage": "feat: diff controls", "lastCommitSha": "a3f8c2d" },
+                { "id": "src/components/diffViewer/DiffStats.tsx", "name": "DiffStats.tsx", "path": "src/components/diffViewer/DiffStats.tsx", "type": "file", "extension": "tsx", "size": 2450, "language": "typescript", "lastCommitMessage": "feat: diff stats bar", "lastCommitSha": "d2f5a8b" },
+                { "id": "src/components/diffViewer/CommitCompare.tsx", "name": "CommitCompare.tsx", "path": "src/components/diffViewer/CommitCompare.tsx", "type": "file", "extension": "tsx", "size": 4230, "language": "typescript", "lastCommitMessage": "feat: commit comparison", "lastCommitSha": "f4b7c1d" }
+              ]
+            },
+            {
+              "id": "src/components/conflictResolver",
+              "name": "conflictResolver",
+              "path": "src/components/conflictResolver",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/conflictResolver/ConflictResolver.tsx", "name": "ConflictResolver.tsx", "path": "src/components/conflictResolver/ConflictResolver.tsx", "type": "file", "extension": "tsx", "size": 7890, "language": "typescript", "lastCommitMessage": "feat: conflict resolver", "lastCommitSha": "b2c5d8e" },
+                { "id": "src/components/conflictResolver/ConflictPanel.tsx", "name": "ConflictPanel.tsx", "path": "src/components/conflictResolver/ConflictPanel.tsx", "type": "file", "extension": "tsx", "size": 4560, "language": "typescript", "lastCommitMessage": "feat: conflict panel", "lastCommitSha": "b2c5d8e" }
+              ]
+            },
+            {
+              "id": "src/components/search",
+              "name": "search",
+              "path": "src/components/search",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/search/GlobalSearch.tsx", "name": "GlobalSearch.tsx", "path": "src/components/search/GlobalSearch.tsx", "type": "file", "extension": "tsx", "size": 5670, "language": "typescript", "lastCommitMessage": "feat: global search", "lastCommitSha": "b7e4a9c" },
+                { "id": "src/components/search/SearchInput.tsx", "name": "SearchInput.tsx", "path": "src/components/search/SearchInput.tsx", "type": "file", "extension": "tsx", "size": 2890, "language": "typescript", "lastCommitMessage": "fix: XSS in search", "lastCommitSha": "e8f1a4b" },
+                { "id": "src/components/search/SearchResults.tsx", "name": "SearchResults.tsx", "path": "src/components/search/SearchResults.tsx", "type": "file", "extension": "tsx", "size": 4120, "language": "typescript", "lastCommitMessage": "feat: search results", "lastCommitSha": "b7e4a9c" },
+                { "id": "src/components/search/SearchHistory.tsx", "name": "SearchHistory.tsx", "path": "src/components/search/SearchHistory.tsx", "type": "file", "extension": "tsx", "size": 3450, "language": "typescript", "lastCommitMessage": "feat: search history", "lastCommitSha": "e6a9c3d" }
+              ]
+            },
+            {
+              "id": "src/components/repositoryHub",
+              "name": "repositoryHub",
+              "path": "src/components/repositoryHub",
+              "type": "directory",
+              "children": [
+                { "id": "src/components/repositoryHub/RepoSettings.tsx", "name": "RepoSettings.tsx", "path": "src/components/repositoryHub/RepoSettings.tsx", "type": "file", "extension": "tsx", "size": 5230, "language": "typescript", "lastCommitMessage": "feat: repository settings", "lastCommitSha": "d4e7f1a" },
+                { "id": "src/components/repositoryHub/AccessControl.tsx", "name": "AccessControl.tsx", "path": "src/components/repositoryHub/AccessControl.tsx", "type": "file", "extension": "tsx", "size": 3890, "language": "typescript", "lastCommitMessage": "feat: access control", "lastCommitSha": "d4e7f1a" },
+                { "id": "src/components/repositoryHub/WebhookConfig.tsx", "name": "WebhookConfig.tsx", "path": "src/components/repositoryHub/WebhookConfig.tsx", "type": "file", "extension": "tsx", "size": 3120, "language": "typescript", "lastCommitMessage": "feat: webhook config", "lastCommitSha": "d4e7f1a" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "src/pages",
+          "name": "pages",
+          "path": "src/pages",
+          "type": "directory",
+          "children": [
+            { "id": "src/pages/DashboardPage.tsx", "name": "DashboardPage.tsx", "path": "src/pages/DashboardPage.tsx", "type": "file", "extension": "tsx", "size": 3450, "language": "typescript", "lastCommitMessage": "feat: dashboard page", "lastCommitSha": "a7b1c4d" },
+            { "id": "src/pages/MainPage.tsx", "name": "MainPage.tsx", "path": "src/pages/MainPage.tsx", "type": "file", "extension": "tsx", "size": 5670, "language": "typescript", "lastCommitMessage": "perf: lazy load Monaco", "lastCommitSha": "b3d6f9a" },
+            { "id": "src/pages/RepositoryHub.tsx", "name": "RepositoryHub.tsx", "path": "src/pages/RepositoryHub.tsx", "type": "file", "extension": "tsx", "size": 6890, "language": "typescript", "lastCommitMessage": "feat: repository hub", "lastCommitSha": "d4e7f1a" },
+            { "id": "src/pages/LoginPage.tsx", "name": "LoginPage.tsx", "path": "src/pages/LoginPage.tsx", "type": "file", "extension": "tsx", "size": 4230, "language": "typescript", "lastCommitMessage": "feat: JWT auth flow", "lastCommitSha": "c1d4e7f" },
+            { "id": "src/pages/NotFoundPage.tsx", "name": "NotFoundPage.tsx", "path": "src/pages/NotFoundPage.tsx", "type": "file", "extension": "tsx", "size": 1890, "language": "typescript", "lastCommitMessage": "feat: 404 page", "lastCommitSha": "f6b9c3d" }
+          ]
+        },
+        {
+          "id": "src/layouts",
+          "name": "layouts",
+          "path": "src/layouts",
+          "type": "directory",
+          "children": [
+            { "id": "src/layouts/MainLayout.tsx", "name": "MainLayout.tsx", "path": "src/layouts/MainLayout.tsx", "type": "file", "extension": "tsx", "size": 5670, "language": "typescript", "lastCommitMessage": "feat: responsive layout", "lastCommitSha": "c6d9e3f" },
+            { "id": "src/layouts/AppShell.tsx", "name": "AppShell.tsx", "path": "src/layouts/AppShell.tsx", "type": "file", "extension": "tsx", "size": 3890, "language": "typescript", "lastCommitMessage": "feat: responsive layout", "lastCommitSha": "c6d9e3f" },
+            { "id": "src/layouts/Navbar.tsx", "name": "Navbar.tsx", "path": "src/layouts/Navbar.tsx", "type": "file", "extension": "tsx", "size": 4120, "language": "typescript", "lastCommitMessage": "feat: top navigation bar", "lastCommitSha": "f6b9c3d" }
+          ]
+        },
+        {
+          "id": "src/hooks",
+          "name": "hooks",
+          "path": "src/hooks",
+          "type": "directory",
+          "children": [
+            { "id": "src/hooks/useAppStore.ts", "name": "useAppStore.ts", "path": "src/hooks/useAppStore.ts", "type": "file", "extension": "ts", "size": 2340, "language": "typescript", "lastCommitMessage": "feat: Zustand store", "lastCommitSha": "e8f2a5b" },
+            { "id": "src/hooks/useBranch.ts", "name": "useBranch.ts", "path": "src/hooks/useBranch.ts", "type": "file", "extension": "ts", "size": 1890, "language": "typescript", "lastCommitMessage": "fix: race condition", "lastCommitSha": "b8c2d5e" },
+            { "id": "src/hooks/useSearch.ts", "name": "useSearch.ts", "path": "src/hooks/useSearch.ts", "type": "file", "extension": "ts", "size": 2780, "language": "typescript", "lastCommitMessage": "docs: add JSDoc", "lastCommitSha": "c9d3e6f" },
+            { "id": "src/hooks/useMonaco.ts", "name": "useMonaco.ts", "path": "src/hooks/useMonaco.ts", "type": "file", "extension": "ts", "size": 2120, "language": "typescript", "lastCommitMessage": "fix: memory leak Monaco", "lastCommitSha": "b5c8d2e" },
+            { "id": "src/hooks/useKeyboard.ts", "name": "useKeyboard.ts", "path": "src/hooks/useKeyboard.ts", "type": "file", "extension": "ts", "size": 2890, "language": "typescript", "lastCommitMessage": "feat: keyboard shortcuts", "lastCommitSha": "d1e4f7a" },
+            { "id": "src/hooks/useAuth.ts", "name": "useAuth.ts", "path": "src/hooks/useAuth.ts", "type": "file", "extension": "ts", "size": 3120, "language": "typescript", "lastCommitMessage": "feat: JWT auth", "lastCommitSha": "c1d4e7f" },
+            { "id": "src/hooks/useDebounce.ts", "name": "useDebounce.ts", "path": "src/hooks/useDebounce.ts", "type": "file", "extension": "ts", "size": 890, "language": "typescript", "lastCommitMessage": "feat: debounce hook", "lastCommitSha": "b7e4a9c" }
+          ]
+        },
+        {
+          "id": "src/store",
+          "name": "store",
+          "path": "src/store",
+          "type": "directory",
+          "children": [
+            { "id": "src/store/useAppStore.ts", "name": "useAppStore.ts", "path": "src/store/useAppStore.ts", "type": "file", "extension": "ts", "size": 8970, "language": "typescript", "lastCommitMessage": "feat: Zustand persistence", "lastCommitSha": "e8f2a5b" },
+            { "id": "src/store/useRepoStore.ts", "name": "useRepoStore.ts", "path": "src/store/useRepoStore.ts", "type": "file", "extension": "ts", "size": 4560, "language": "typescript", "lastCommitMessage": "refactor: domain stores", "lastCommitSha": "c1e4f7a" },
+            { "id": "src/store/useSearchStore.ts", "name": "useSearchStore.ts", "path": "src/store/useSearchStore.ts", "type": "file", "extension": "ts", "size": 3890, "language": "typescript", "lastCommitMessage": "refactor: domain stores", "lastCommitSha": "c1e4f7a" }
+          ]
+        },
+        {
+          "id": "src/services",
+          "name": "services",
+          "path": "src/services",
+          "type": "directory",
+          "children": [
+            { "id": "src/services/authService.ts", "name": "authService.ts", "path": "src/services/authService.ts", "type": "file", "extension": "ts", "size": 4560, "language": "typescript", "lastCommitMessage": "feat: JWT auth", "lastCommitSha": "c1d4e7f" },
+            { "id": "src/services/repoService.ts", "name": "repoService.ts", "path": "src/services/repoService.ts", "type": "file", "extension": "ts", "size": 3450, "language": "typescript", "lastCommitMessage": "feat: repo clone/fork", "lastCommitSha": "c4e7a1b" },
+            { "id": "src/services/blameService.ts", "name": "blameService.ts", "path": "src/services/blameService.ts", "type": "file", "extension": "ts", "size": 2890, "language": "typescript", "lastCommitMessage": "feat: blame annotations", "lastCommitSha": "a2c5e8f" },
+            { "id": "src/services/tagService.ts", "name": "tagService.ts", "path": "src/services/tagService.ts", "type": "file", "extension": "ts", "size": 2120, "language": "typescript", "lastCommitMessage": "feat: tag management", "lastCommitSha": "f1b4c7d" },
+            { "id": "src/services/paymentService.ts", "name": "paymentService.ts", "path": "src/services/paymentService.ts", "type": "file", "extension": "ts", "size": 5670, "language": "typescript", "lastCommitMessage": "feat: Stripe gateway", "lastCommitSha": "d9e2f5a" }
+          ]
+        },
+        {
+          "id": "src/utils",
+          "name": "utils",
+          "path": "src/utils",
+          "type": "directory",
+          "children": [
+            { "id": "src/utils/diffParser.ts", "name": "diffParser.ts", "path": "src/utils/diffParser.ts", "type": "file", "extension": "ts", "size": 4560, "language": "typescript", "lastCommitMessage": "fix: off-by-one line count", "lastCommitSha": "f9a3b6c" },
+            { "id": "src/utils/searchUtils.ts", "name": "searchUtils.ts", "path": "src/utils/searchUtils.ts", "type": "file", "extension": "ts", "size": 3890, "language": "typescript", "lastCommitMessage": "fix: search performance", "lastCommitSha": "e3a6b9c" },
+            { "id": "src/utils/fileUtils.ts", "name": "fileUtils.ts", "path": "src/utils/fileUtils.ts", "type": "file", "extension": "ts", "size": 3120, "language": "typescript", "lastCommitMessage": "feat: file type icons", "lastCommitSha": "b6d9e3f" },
+            { "id": "src/utils/languageDetect.ts", "name": "languageDetect.ts", "path": "src/utils/languageDetect.ts", "type": "file", "extension": "ts", "size": 2450, "language": "typescript", "lastCommitMessage": "fix: JSX language detection", "lastCommitSha": "c3e6a9b" },
+            { "id": "src/utils/dateUtils.ts", "name": "dateUtils.ts", "path": "src/utils/dateUtils.ts", "type": "file", "extension": "ts", "size": 1890, "language": "typescript", "lastCommitMessage": "feat: date formatting", "lastCommitSha": "f6b9c3d" },
+            { "id": "src/utils/mergeUtils.ts", "name": "mergeUtils.ts", "path": "src/utils/mergeUtils.ts", "type": "file", "extension": "ts", "size": 2780, "language": "typescript", "lastCommitMessage": "fix: merge base detection", "lastCommitSha": "e9a3b6c" },
+            { "id": "src/utils/sanitize.ts", "name": "sanitize.ts", "path": "src/utils/sanitize.ts", "type": "file", "extension": "ts", "size": 1340, "language": "typescript", "lastCommitMessage": "fix: XSS vulnerability", "lastCommitSha": "e8f1a4b" },
+            { "id": "src/utils/graphUtils.ts", "name": "graphUtils.ts", "path": "src/utils/graphUtils.ts", "type": "file", "extension": "ts", "size": 3450, "language": "typescript", "lastCommitMessage": "feat: branch graph", "lastCommitSha": "c7e1f4a" }
+          ]
+        },
+        {
+          "id": "src/types",
+          "name": "types",
+          "path": "src/types",
+          "type": "directory",
+          "children": [
+            { "id": "src/types/index.ts", "name": "index.ts", "path": "src/types/index.ts", "type": "file", "extension": "ts", "size": 4560, "language": "typescript", "lastCommitMessage": "feat: TypeScript types", "lastCommitSha": "f6b9c3d" }
+          ]
+        },
+        {
+          "id": "src/data",
+          "name": "data",
+          "path": "src/data",
+          "type": "directory",
+          "children": [
+            { "id": "src/data/repository.json", "name": "repository.json", "path": "src/data/repository.json", "type": "file", "extension": "json", "size": 1240, "language": "json", "lastCommitMessage": "feat: repo data", "lastCommitSha": "f6b9c3d" },
+            { "id": "src/data/branches.json", "name": "branches.json", "path": "src/data/branches.json", "type": "file", "extension": "json", "size": 2340, "language": "json", "lastCommitMessage": "feat: branch data", "lastCommitSha": "f6b9c3d" },
+            { "id": "src/data/commits.json", "name": "commits.json", "path": "src/data/commits.json", "type": "file", "extension": "json", "size": 28900, "language": "json", "lastCommitMessage": "feat: commit data", "lastCommitSha": "f6b9c3d" },
+            { "id": "src/data/authors.json", "name": "authors.json", "path": "src/data/authors.json", "type": "file", "extension": "json", "size": 3450, "language": "json", "lastCommitMessage": "feat: author data", "lastCommitSha": "f6b9c3d" },
+            { "id": "src/data/files.json", "name": "files.json", "path": "src/data/files.json", "type": "file", "extension": "json", "size": 45600, "language": "json", "lastCommitMessage": "feat: file tree data", "lastCommitSha": "f6b9c3d" }
+          ]
+        },
+        {
+          "id": "src/routes",
+          "name": "routes",
+          "path": "src/routes",
+          "type": "directory",
+          "children": [
+            { "id": "src/routes/index.tsx", "name": "index.tsx", "path": "src/routes/index.tsx", "type": "file", "extension": "tsx", "size": 2340, "language": "typescript", "lastCommitMessage": "feat: routing setup", "lastCommitSha": "f6b9c3d" }
+          ]
+        },
+        { "id": "src/App.tsx", "name": "App.tsx", "path": "src/App.tsx", "type": "file", "extension": "tsx", "size": 2120, "language": "typescript", "lastCommitMessage": "feat: initial setup", "lastCommitSha": "f6b9c3d" },
+        { "id": "src/main.tsx", "name": "main.tsx", "path": "src/main.tsx", "type": "file", "extension": "tsx", "size": 890, "language": "typescript", "lastCommitMessage": "feat: initial setup", "lastCommitSha": "f6b9c3d" },
+        { "id": "src/index.css", "name": "index.css", "path": "src/index.css", "type": "file", "extension": "css", "size": 4560, "language": "css", "lastCommitMessage": "refactor: Tailwind v4", "lastCommitSha": "a8c2e5f" }
+      ]
+    },
+    {
+      "id": "public",
+      "name": "public",
+      "path": "public",
+      "type": "directory",
+      "children": [
+        { "id": "public/vite.svg", "name": "vite.svg", "path": "public/vite.svg", "type": "file", "extension": "svg", "size": 1240, "language": "xml", "lastCommitMessage": "feat: initial setup", "lastCommitSha": "f6b9c3d" }
+      ]
+    },
+    {
+      "id": "github",
+      "name": ".github",
+      "path": ".github",
+      "type": "directory",
+      "children": [
+        {
+          "id": ".github/workflows",
+          "name": "workflows",
+          "path": ".github/workflows",
+          "type": "directory",
+          "children": [
+            { "id": ".github/workflows/ci.yml", "name": "ci.yml", "path": ".github/workflows/ci.yml", "type": "file", "extension": "yml", "size": 3120, "language": "yaml", "lastCommitMessage": "chore: CI/CD pipeline", "lastCommitSha": "d7e1f4a" },
+            { "id": ".github/workflows/deploy.yml", "name": "deploy.yml", "path": ".github/workflows/deploy.yml", "type": "file", "extension": "yml", "size": 2340, "language": "yaml", "lastCommitMessage": "chore: deploy pipeline", "lastCommitSha": "d7e1f4a" }
+          ]
+        }
+      ]
+    },
+    { "id": "package.json", "name": "package.json", "path": "package.json", "type": "file", "extension": "json", "size": 3120, "language": "json", "lastCommitMessage": "chore: upgrade React 19", "lastCommitSha": "f3a6b9c" },
+    { "id": "tsconfig.json", "name": "tsconfig.json", "path": "tsconfig.json", "type": "file", "extension": "json", "size": 1240, "language": "json", "lastCommitMessage": "feat: TypeScript config", "lastCommitSha": "f6b9c3d" },
+    { "id": "vite.config.ts", "name": "vite.config.ts", "path": "vite.config.ts", "type": "file", "extension": "ts", "size": 890, "language": "typescript", "lastCommitMessage": "chore: upgrade Vite 5", "lastCommitSha": "f3a6b9c" },
+    { "id": "tailwind.config.ts", "name": "tailwind.config.ts", "path": "tailwind.config.ts", "type": "file", "extension": "ts", "size": 1240, "language": "typescript", "lastCommitMessage": "refactor: Tailwind v4", "lastCommitSha": "a8c2e5f" },
+    { "id": "README.md", "name": "README.md", "path": "README.md", "type": "file", "extension": "md", "size": 8970, "language": "markdown", "lastCommitMessage": "docs: update README", "lastCommitSha": "c9d3e6f" },
+    { "id": "CHANGELOG.md", "name": "CHANGELOG.md", "path": "CHANGELOG.md", "type": "file", "extension": "md", "size": 4560, "language": "markdown", "lastCommitMessage": "release: v1.0.0", "lastCommitSha": "b9d3f6a" },
+    { "id": ".gitignore", "name": ".gitignore", "path": ".gitignore", "type": "file", "extension": "gitignore", "size": 890, "language": "plaintext", "lastCommitMessage": "feat: initial setup", "lastCommitSha": "f6b9c3d" },
+    { "id": ".eslintrc.cjs", "name": ".eslintrc.cjs", "path": ".eslintrc.cjs", "type": "file", "extension": "cjs", "size": 1890, "language": "javascript", "lastCommitMessage": "chore: ESLint config", "lastCommitSha": "e5a8b2c" },
+    { "id": ".prettierrc", "name": ".prettierrc", "path": ".prettierrc", "type": "file", "extension": "prettierrc", "size": 340, "language": "json", "lastCommitMessage": "chore: Prettier config", "lastCommitSha": "e5a8b2c" }
+  ]
+}
